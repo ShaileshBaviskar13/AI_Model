@@ -127,82 +127,96 @@ st.markdown(
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
         border-radius: 18px;
-        padding: 2.2rem 1.2rem 2.2rem 1.2rem;
+        padding: 1.4rem 1.8rem;
         border: 1px solid rgba(240, 246, 252, 0.1);
         position: relative;
-        transition: all 0.3s ease;
-        min-width: 270px;
-        max-width: 290px;
-        min-height: 260px;
-        max-height: 280px;
+        transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        min-height: 130px;
+        max-height: 150px;
         display: flex;
-        flex-direction: column;
+        flex-direction: row;
         align-items: center;
-        justify-content: center;
+        justify-content: flex-start;
         box-sizing: border-box;
-        margin: 0 auto;
+        gap: 1.6rem;
+        cursor: pointer;
+        user-select: none;
     }
     
     .metric-card:hover {
-        transform: translateY(-4px);
+        transform: translateY(-8px) scale(1.03);
         box-shadow: 
-            0 12px 24px rgba(0, 0, 0, 0.3),
-            0 0 0 1px rgba(56, 139, 253, 0.2);
+            0 20px 40px rgba(56, 139, 253, 0.35),
+            0 0 30px rgba(56, 139, 253, 0.25),
+            0 0 60px rgba(163, 113, 247, 0.15),
+            0 0 0 2px rgba(56, 139, 253, 0.5);
+        border-color: rgba(56, 139, 253, 0.7);
+        background: linear-gradient(135deg, rgba(40, 70, 110, 0.99) 0%, rgba(30, 45, 75, 0.97) 100%);
     }
 
     .metric-content {
         display: flex;
-        flex-direction: column;
+        flex-direction: row;
         align-items: center;
-        justify-content: center;
-        gap: 1.1rem;
+        justify-content: flex-start;
+        gap: 1.6rem;
         width: 100%;
         height: 100%;
-        text-align: center;
+        text-align: left;
     }
 
     .metric-icon {
-        width: 70px;
-        height: 70px;
-        border-radius: 16px;
-        background: linear-gradient(135deg, rgba(56, 139, 253, 0.25), rgba(163, 113, 247, 0.18));
+        width: 64px;
+        height: 64px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, rgba(56, 139, 253, 0.3), rgba(163, 113, 247, 0.22));
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 2.5rem;
+        font-size: 2.2rem;
         flex-shrink: 0;
-        border: 1.5px solid rgba(56, 139, 253, 0.25);
-        margin-bottom: 0.5rem;
+        border: 1.5px solid rgba(56, 139, 253, 0.4);
+        transition: all 0.35s ease;
+    }
+
+    .metric-card:hover .metric-icon {
+        background: linear-gradient(135deg, rgba(56, 139, 253, 0.5), rgba(163, 113, 247, 0.35));
+        border-color: rgba(56, 139, 253, 0.7);
+        box-shadow: 0 8px 20px rgba(56, 139, 253, 0.25);
     }
 
     .metric-text {
         flex: 1;
         min-width: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.3rem;
     }
 
     .metric-value {
-        font-size: 48px !important;
+        font-size: 38px !important;
         font-weight: 800;
         color: #e6edf3;
-        margin-bottom: 0.3rem;
-        line-height: 1.1;
+        line-height: 1;
         letter-spacing: -0.01em;
     }
 
     .metric-label {
-        font-size: 18px !important;
+        font-size: 13px !important;
         color: #8b949e;
         font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.09em;
-        margin-bottom: 0.2rem;
+        letter-spacing: 0.1em;
+        margin: 0 !important;
     }
 
     .metric-subtitle {
-        font-size: 15px !important;
-        color: #6e7681;
+        font-size: 12px !important;
+        color: #6b7280;
         font-weight: 400;
-        margin-top: 0.1rem;
+        margin: 0 !important;
+        line-height: 1.2;
     }
 
     /* ========================================
@@ -523,9 +537,12 @@ st.markdown(
     }
 
     .stSidebar .stButton button:hover {
-        background: rgba(56, 139, 253, 0.15) !important;
-        border-color: rgba(56, 139, 253, 0.4) !important;
+        background: rgba(56, 139, 253, 0.2) !important;
+        border-color: rgba(56, 139, 253, 0.6) !important;
         color: #ffffff !important;
+        box-shadow: 0 4px 12px rgba(56, 139, 253, 0.2) !important;
+        transform: translateY(-2px) !important;
+        transition: all 0.3s ease !important;
     }
 
     .stSidebar .stButton button[data-testid="stBaseButton-primary"] {
@@ -540,6 +557,9 @@ st.markdown(
 
     .stSidebar .stButton button[data-testid="stBaseButton-primary"]:hover {
         background: linear-gradient(135deg, #2ea043 0%, #3fb950 100%) !important;
+        box-shadow: 0 6px 16px rgba(46, 160, 67, 0.35) !important;
+        transform: translateY(-3px) !important;
+        transition: all 0.3s ease !important;
     }
 
     /* ========================================
@@ -773,14 +793,42 @@ def generate_migration_batches(services, dependencies):
     return batches
 
 
-def create_dependency_graph(df):
-    """Create an interactive Plotly network graph for service dependencies with hover tooltips."""
+def create_filtered_dependency_graph(df, search_service=None):
+    """Create an interactive Plotly network graph with optional service filtering."""
     import networkx as nx
 
     deps = discover_dependencies(df=df)
     risk_df = calculate_risk_scores(df=df)
 
     G = build_dependency_graph(dependencies=deps)
+    
+    # If a service is searched, get its subgraph
+    if search_service and search_service.strip():
+        search_service = search_service.strip().lower()
+        # Find matching node (case-insensitive)
+        matching_nodes = [node for node in G.nodes() if search_service in node.lower()]
+        
+        if matching_nodes:
+            target_node = matching_nodes[0]
+            # Get all upstream and downstream dependencies
+            all_related = set([target_node])
+            
+            # Get upstream (predecessors)
+            all_related.update(nx.ancestors(G, target_node))
+            # Get downstream (successors)
+            all_related.update(nx.descendants(G, target_node))
+            
+            # Create subgraph with only related nodes
+            G = G.subgraph(all_related).copy()
+    
+    return G, risk_df
+
+
+def create_dependency_graph(df, search_service=None):
+    """Create an interactive Plotly network graph for service dependencies with hover tooltips."""
+    import networkx as nx
+
+    G, risk_df = create_filtered_dependency_graph(df, search_service)
 
     # Get node positions using spring layout
     pos = nx.spring_layout(G, k=1, iterations=50, seed=42)
@@ -912,8 +960,8 @@ def render_kpi_metrics(total_services, total_dependencies, high_risk_services, a
                 <div class="metric-content">
                     <div class="metric-icon">🏗️</div>
                     <div class="metric-text">
-                        <div class="metric-label">Total Services</div>
                         <div class="metric-value">{total_services}</div>
+                        <div class="metric-label">Total Services</div>
                         <div class="metric-subtitle">Microservices discovered</div>
                     </div>
                 </div>
@@ -923,11 +971,80 @@ def render_kpi_metrics(total_services, total_dependencies, high_risk_services, a
         )
         # Show services list if toggled on
         if st.session_state.get("show_services_list") and risk_df is not None and not risk_df.empty:
-            st.markdown("<div class='card-detail-popup'>", unsafe_allow_html=True)
-            st.markdown("<b>📋 All Services:</b>", unsafe_allow_html=True)
+            st.markdown("""
+            <style>
+            .service-list-item {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                padding: 1rem 1.2rem;
+                background: linear-gradient(135deg, rgba(56, 139, 253, 0.08), rgba(163, 113, 247, 0.05));
+                border-left: 3px solid rgba(56, 139, 253, 0.5);
+                border-radius: 12px;
+                margin-bottom: 0.8rem;
+                transition: all 0.3s ease;
+            }
+            .service-list-item:hover {
+                background: linear-gradient(135deg, rgba(56, 139, 253, 0.14), rgba(163, 113, 247, 0.1));
+                border-left-color: rgba(56, 139, 253, 0.8);
+                transform: translateX(6px);
+                box-shadow: 0 4px 12px rgba(56, 139, 253, 0.1);
+            }
+            .service-idx {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 32px;
+                height: 32px;
+                background: linear-gradient(135deg, rgba(56, 139, 253, 0.4), rgba(163, 113, 247, 0.3));
+                border: 1.5px solid rgba(56, 139, 253, 0.6);
+                border-radius: 8px;
+                font-weight: 800;
+                font-size: 12px;
+                color: #60a5fa;
+                flex-shrink: 0;
+                box-shadow: 0 4px 12px rgba(56, 139, 253, 0.15);
+            }
+            .service-name {
+                flex: 1;
+                color: #d1d5db;
+                font-size: 14px;
+                font-weight: 500;
+            }
+            .kpi-list-container {
+                background: linear-gradient(135deg, rgba(22, 27, 34, 0.85) 0%, rgba(33, 38, 45, 0.8) 100%);
+                backdrop-filter: blur(12px);
+                border-radius: 12px;
+                padding: 1.5rem;
+                border: 1px solid rgba(56, 139, 253, 0.2);
+                margin-top: 1rem;
+                animation: slideDown 0.35s ease;
+            }
+            .kpi-list-title {
+                font-size: 16px;
+                font-weight: 700;
+                color: #60a5fa;
+                margin-bottom: 1.2rem;
+                padding-bottom: 0.8rem;
+                border-bottom: 2px solid rgba(56, 139, 253, 0.3);
+            }
+            @keyframes slideDown {
+                from { opacity: 0; transform: translateY(-10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            </style>
+            """, unsafe_allow_html=True)
+            
+            st.markdown('<div class="kpi-list-container">', unsafe_allow_html=True)
+            st.markdown('<div class="kpi-list-title">📋 All Services</div>', unsafe_allow_html=True)
             services_list = risk_df["service"].tolist()
             for idx, service in enumerate(services_list, 1):
-                st.write(f"{idx}. {service}")
+                st.markdown(f"""
+                <div class="service-list-item">
+                    <span class="service-idx">{idx}</span>
+                    <span class="service-name">{service}</span>
+                </div>
+                """, unsafe_allow_html=True)
             st.markdown("</div>", unsafe_allow_html=True)
 
     with kpi_col2:
@@ -951,8 +1068,8 @@ def render_kpi_metrics(total_services, total_dependencies, high_risk_services, a
                 <div class="metric-content">
                     <div class="metric-icon">🔗</div>
                     <div class="metric-text">
-                        <div class="metric-label">Total Dependencies</div>
                         <div class="metric-value">{total_dependencies}</div>
+                        <div class="metric-label">Total Dependencies</div>
                         <div class="metric-subtitle">Service interconnections</div>
                     </div>
                 </div>
@@ -962,13 +1079,40 @@ def render_kpi_metrics(total_services, total_dependencies, high_risk_services, a
         )
         # Show dependencies list if toggled on
         if st.session_state.get("show_dependencies_list") and dependencies_list is not None and len(dependencies_list) > 0:
-            st.markdown("<div class='card-detail-popup'>", unsafe_allow_html=True)
-            st.markdown("<b>📊 All Dependencies:</b>", unsafe_allow_html=True)
+            st.markdown("""
+            <style>
+            .dependency-item {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                padding: 0.9rem 1.2rem;
+                background: linear-gradient(135deg, rgba(56, 139, 253, 0.08), rgba(163, 113, 247, 0.05));
+                border-left: 3px solid rgba(56, 139, 253, 0.5);
+                border-radius: 12px;
+                margin-bottom: 0.7rem;
+                transition: all 0.3s ease;
+            }
+            .dependency-item:hover {
+                background: linear-gradient(135deg, rgba(56, 139, 253, 0.14), rgba(163, 113, 247, 0.1));
+                border-left-color: rgba(56, 139, 253, 0.8);
+                transform: translateX(6px);
+                box-shadow: 0 4px 12px rgba(56, 139, 253, 0.1);
+            }
+            </style>
+            """, unsafe_allow_html=True)
+            
+            st.markdown('<div class="kpi-list-container">', unsafe_allow_html=True)
+            st.markdown('<div class="kpi-list-title">📊 All Dependencies</div>', unsafe_allow_html=True)
             deps_display = dependencies_list[:20]  # Show first 20
             for idx, (src, dst) in enumerate(deps_display, 1):
-                st.write(f"{idx}. {src} → {dst}")
+                st.markdown(f"""
+                <div class="dependency-item">
+                    <span class="service-idx">{idx}</span>
+                    <span class="service-name">{src} <span style="color: #60a5fa;"><strong>→</strong></span> {dst}</span>
+                </div>
+                """, unsafe_allow_html=True)
             if len(dependencies_list) > 20:
-                st.info(f"... and {len(dependencies_list) - 20} more dependencies")
+                st.markdown(f'<div style="text-align: center; color: #8b949e; margin-top: 1rem; font-size: 13px;">... and {len(dependencies_list) - 20} more dependencies</div>', unsafe_allow_html=True)
             st.markdown("</div>", unsafe_allow_html=True)
 
     with kpi_col3:
@@ -992,8 +1136,8 @@ def render_kpi_metrics(total_services, total_dependencies, high_risk_services, a
                 <div class="metric-content">
                     <div class="metric-icon">⚠️</div>
                     <div class="metric-text">
-                        <div class="metric-label">High Risk Services</div>
                         <div class="metric-value">{high_risk_services}</div>
+                        <div class="metric-label">High Risk Services</div>
                         <div class="metric-subtitle">Require immediate attention</div>
                     </div>
                 </div>
@@ -1003,11 +1147,82 @@ def render_kpi_metrics(total_services, total_dependencies, high_risk_services, a
         )
         # Show high-risk services list if toggled on
         if st.session_state.get("show_high_risk_list") and risk_df is not None and not risk_df.empty:
-            st.markdown("<div class='card-detail-popup'>", unsafe_allow_html=True)
-            st.markdown("<b>⚠️ High Risk Services:</b>", unsafe_allow_html=True)
+            st.markdown("""
+            <style>
+            .risk-item {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1.2rem;
+                padding: 1rem 1.2rem;
+                background: linear-gradient(135deg, rgba(248, 81, 73, 0.08), rgba(248, 81, 73, 0.03));
+                border-left: 3px solid rgba(248, 81, 73, 0.5);
+                border-radius: 12px;
+                margin-bottom: 0.8rem;
+                transition: all 0.3s ease;
+            }
+            .risk-item .service-idx {
+                flex-shrink: 0;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 32px;
+                height: 32px;
+                background: linear-gradient(135deg, rgba(248, 81, 73, 0.4), rgba(248, 81, 73, 0.3));
+                border: 1.5px solid rgba(248, 81, 73, 0.6);
+                border-radius: 8px;
+                font-weight: 800;
+                font-size: 12px;
+                color: #ff6b6b;
+                box-shadow: 0 4px 12px rgba(248, 81, 73, 0.15);
+            }
+            .risk-item .service-name {
+                flex: 1;
+                min-width: 0;
+                color: #e6edf3;
+                font-size: 14px;
+                font-weight: 500;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .risk-item:hover {
+                background: linear-gradient(135deg, rgba(248, 81, 73, 0.14), rgba(248, 81, 73, 0.08));
+                border-left-color: rgba(248, 81, 73, 0.8);
+                transform: translateX(6px);
+                box-shadow: 0 4px 12px rgba(248, 81, 73, 0.1);
+            }
+            .risk-badge {
+                display: inline-block;
+                padding: 0.4rem 0.9rem;
+                background: linear-gradient(135deg, rgba(248, 81, 73, 0.25), rgba(248, 81, 73, 0.1));
+                border: 1px solid rgba(248, 81, 73, 0.4);
+                border-radius: 6px;
+                font-size: 11px;
+                font-weight: 700;
+                color: #ff6b6b;
+                white-space: nowrap;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                flex-shrink: 0;
+            }
+            </style>
+            """, unsafe_allow_html=True)
+            
+            st.markdown('<div class="kpi-list-container">', unsafe_allow_html=True)
+            st.markdown('<div class="kpi-list-title">⚠️ High Risk Services</div>', unsafe_allow_html=True)
             high_risk = risk_df[risk_df["risk_level"] == "High"]
-            for idx, (_, row) in enumerate(high_risk.iterrows(), 1):
-                st.write(f"{idx}. {row['service']} - Risk: {row['risk_score']}")
+            if not high_risk.empty:
+                for idx, (_, row) in enumerate(high_risk.iterrows(), 1):
+                    risk_score = row.get('risk_score', 0)
+                    risk_pct = f"{risk_score:.0%}" if risk_score > 1 else f"{risk_score:.1%}"
+                    st.markdown(f"""
+                    <div class="risk-item">
+                        <span class="service-idx">{idx}</span>
+                        <span class="service-name">{row['service']}</span>
+                        <span class="risk-badge">Risk: {risk_pct}</span>
+                    </div>
+                    """, unsafe_allow_html=True)
             st.markdown("</div>", unsafe_allow_html=True)
 
     with kpi_col4:
@@ -1031,8 +1246,8 @@ def render_kpi_metrics(total_services, total_dependencies, high_risk_services, a
                 <div class="metric-content">
                     <div class="metric-icon">⚡</div>
                     <div class="metric-text">
-                        <div class="metric-label">Average Latency</div>
                         <div class="metric-value">{avg_latency:.1f}ms</div>
+                        <div class="metric-label">Average Latency</div>
                         <div class="metric-subtitle">Performance metric</div>
                     </div>
                 </div>
@@ -1042,11 +1257,80 @@ def render_kpi_metrics(total_services, total_dependencies, high_risk_services, a
         )
         # Show latency details if toggled on
         if st.session_state.get("show_latency_list") and risk_df is not None and not risk_df.empty and "avg_latency_ms" in risk_df.columns:
-            st.markdown("<div class='card-detail-popup'>", unsafe_allow_html=True)
-            st.markdown("<b>⚡ Top 5 Services by Latency:</b>", unsafe_allow_html=True)
+            st.markdown("""
+            <style>
+            .latency-item {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1.2rem;
+                padding: 1rem 1.2rem;
+                background: linear-gradient(135deg, rgba(6, 182, 212, 0.08), rgba(6, 182, 212, 0.03));
+                border-left: 3px solid rgba(6, 182, 212, 0.5);
+                border-radius: 12px;
+                margin-bottom: 0.8rem;
+                transition: all 0.3s ease;
+            }
+            .latency-item .service-idx {
+                flex-shrink: 0;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 32px;
+                height: 32px;
+                background: linear-gradient(135deg, rgba(6, 182, 212, 0.4), rgba(6, 182, 212, 0.3));
+                border: 1.5px solid rgba(6, 182, 212, 0.6);
+                border-radius: 8px;
+                font-weight: 800;
+                font-size: 12px;
+                color: #22d3ee;
+                box-shadow: 0 4px 12px rgba(6, 182, 212, 0.15);
+            }
+            .latency-item .service-name {
+                flex: 1;
+                min-width: 0;
+                color: #e6edf3;
+                font-size: 14px;
+                font-weight: 500;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .latency-item:hover {
+                background: linear-gradient(135deg, rgba(6, 182, 212, 0.14), rgba(6, 182, 212, 0.08));
+                border-left-color: rgba(6, 182, 212, 0.8);
+                transform: translateX(6px);
+                box-shadow: 0 4px 12px rgba(6, 182, 212, 0.1);
+            }
+            .latency-badge {
+                display: inline-block;
+                padding: 0.4rem 0.9rem;
+                background: linear-gradient(135deg, rgba(6, 182, 212, 0.25), rgba(6, 182, 212, 0.1));
+                border: 1px solid rgba(6, 182, 212, 0.4);
+                border-radius: 6px;
+                font-size: 11px;
+                font-weight: 700;
+                color: #22d3ee;
+                white-space: nowrap;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                flex-shrink: 0;
+            }
+            </style>
+            """, unsafe_allow_html=True)
+            
+            st.markdown('<div class="kpi-list-container">', unsafe_allow_html=True)
+            st.markdown('<div class="kpi-list-title">⚡ Top 5 Services by Latency</div>', unsafe_allow_html=True)
             latency_sorted = risk_df.sort_values("avg_latency_ms", ascending=False).head(5)
             for idx, row in enumerate(latency_sorted.itertuples(), 1):
-                st.write(f"{idx}. {row.service} - Latency: {row.avg_latency_ms:.1f}ms")
+                latency_ms = row.avg_latency_ms
+                st.markdown(f"""
+                <div class="latency-item">
+                    <span class="service-idx">{idx}</span>
+                    <span class="service-name">{row.service}</span>
+                    <span class="latency-badge">{latency_ms:.1f}ms</span>
+                </div>
+                """, unsafe_allow_html=True)
             st.markdown("</div>", unsafe_allow_html=True)
     st.markdown('</div>', unsafe_allow_html=True)
 
@@ -1593,11 +1877,78 @@ def main():
         st.markdown('<div class="section-title">🕸️ Service Dependency Graph</div>', unsafe_allow_html=True)
         st.markdown('<div class="section-subtitle">Interactive topology of microservice dependencies with AI-powered migration recommendations.</div>', unsafe_allow_html=True)
 
+        # Initialize session state for service search
+        if "service_search_query" not in st.session_state:
+            st.session_state.service_search_query = ""
+
         col1, col2 = st.columns([3, 1], gap="large")
 
         with col1:
-            graph_fig = create_dependency_graph(telemetry_df)
+            # Search input in a container with styling
+            st.markdown("""
+            <style>
+            .search-box-container {
+                position: relative;
+                margin-bottom: 12px;
+                z-index: 10;
+            }
+            .search-label {
+                font-size: 13px;
+                font-weight: 600;
+                color: #8b949e;
+                margin-bottom: 6px;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+            </style>
+            <div class="search-box-container">
+                <div class="search-label">🔍 Search Service</div>
+            </div>
+            """, unsafe_allow_html=True)
+            
+            # Search input field
+            service_search = st.text_input(
+                "Search for a service",
+                value=st.session_state.service_search_query,
+                placeholder="Type service name (e.g., 'api', 'database')...",
+                label_visibility="collapsed",
+                key="service_search_input"
+            )
+            st.session_state.service_search_query = service_search
+            
+            # Render the filtered graph
+            graph_fig = create_dependency_graph(telemetry_df, search_service=service_search)
             st.plotly_chart(graph_fig, use_container_width=True, height=650)
+            
+            # Show info about filtered results
+            if service_search and service_search.strip():
+                deps = discover_dependencies(df=telemetry_df)
+                import networkx as nx
+                G = build_dependency_graph(dependencies=deps)
+                
+                search_lower = service_search.strip().lower()
+                matching = [n for n in G.nodes() if search_lower in n.lower()]
+                
+                if matching:
+                    target = matching[0]
+                    upstream = list(nx.ancestors(G, target))
+                    downstream = list(nx.descendants(G, target))
+                    
+                    st.markdown(f"""
+                    <div style="background: linear-gradient(135deg, rgba(22, 27, 34, 0.9) 0%, rgba(33, 38, 45, 0.85) 100%);
+                                border-radius: 12px; padding: 14px; margin-top: 12px; 
+                                border: 1px solid rgba(56, 139, 253, 0.2); font-size: 13px; color: #d1d5db;">
+                        <span style="color: #60a5fa; font-weight: 700;">📊 Filtered Graph Info:</span><br>
+                        <span style="font-size: 12px; color: #8b949e;">
+                        🎯 Service: <strong>{target}</strong> | 
+                        ⬆️ Upstream: <strong>{len(upstream)}</strong> | 
+                        ⬇️ Downstream: <strong>{len(downstream)}</strong> | 
+                        📦 Total: <strong>{1 + len(upstream) + len(downstream)}</strong>
+                        </span>
+                    </div>
+                    """, unsafe_allow_html=True)
+                else:
+                    st.warning(f"No service found matching '{service_search}'")
 
         with col2:
             st.markdown(
