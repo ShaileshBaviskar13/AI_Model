@@ -749,6 +749,277 @@ st.markdown(
             font-size: 1.4rem;
         }
     }
+
+    /* ========================================
+       FUTURISTIC THEME OVERRIDES
+    ======================================== */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap');
+
+    :root {
+        --ai-bg-0: #050816;
+        --ai-bg-1: #0a1024;
+        --ai-bg-2: #120d2d;
+        --ai-text: #eef4ff;
+        --ai-muted: #98a8cf;
+        --ai-blue: #4cc9ff;
+        --ai-cyan: #79f7ff;
+        --ai-violet: #8b5cf6;
+        --ai-pink: #ff4fd8;
+        --ai-success: #56f5b0;
+        --ai-warning: #ffb347;
+        --ai-danger: #ff7aa2;
+    }
+
+    @keyframes aiAurora {
+        0% { transform: translate3d(-2%, -2%, 0) scale(1); opacity: 0.55; }
+        50% { transform: translate3d(2%, 2%, 0) scale(1.06); opacity: 0.82; }
+        100% { transform: translate3d(-1%, 3%, 0) scale(1.02); opacity: 0.64; }
+    }
+
+    @keyframes aiPulse {
+        0%, 100% { box-shadow: 0 0 0 1px rgba(76, 201, 255, 0.18), 0 0 18px rgba(76, 201, 255, 0.12), 0 0 28px rgba(139, 92, 246, 0.1); }
+        50% { box-shadow: 0 0 0 1px rgba(255, 79, 216, 0.28), 0 0 28px rgba(76, 201, 255, 0.24), 0 0 42px rgba(139, 92, 246, 0.22); }
+    }
+
+    .stApp {
+        background:
+            radial-gradient(circle at 15% 20%, rgba(76, 201, 255, 0.18), transparent 28%),
+            radial-gradient(circle at 85% 14%, rgba(255, 79, 216, 0.14), transparent 24%),
+            radial-gradient(circle at 70% 80%, rgba(139, 92, 246, 0.16), transparent 28%),
+            linear-gradient(145deg, var(--ai-bg-0) 0%, var(--ai-bg-1) 45%, #060713 100%) !important;
+        color: var(--ai-text);
+        font-family: 'Poppins', 'Segoe UI', sans-serif !important;
+    }
+
+    .stApp::before,
+    .stApp::after {
+        content: '';
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .stApp::before {
+        background:
+            radial-gradient(circle at 18% 18%, rgba(76, 201, 255, 0.18), transparent 24%),
+            radial-gradient(circle at 75% 26%, rgba(139, 92, 246, 0.18), transparent 28%),
+            radial-gradient(circle at 50% 78%, rgba(255, 79, 216, 0.12), transparent 24%);
+        filter: blur(26px);
+        animation: aiAurora 18s ease-in-out infinite alternate;
+    }
+
+    .stApp::after {
+        background-image:
+            radial-gradient(circle, rgba(255, 255, 255, 0.2) 1px, transparent 1.2px),
+            radial-gradient(circle, rgba(121, 247, 255, 0.16) 1px, transparent 1.2px);
+        background-size: 120px 120px, 160px 160px;
+        background-position: 0 0, 40px 60px;
+        opacity: 0.24;
+    }
+
+    [data-testid="stHeader"] {
+        background: rgba(4, 6, 18, 0.4) !important;
+        backdrop-filter: blur(18px);
+        border-bottom: 1px solid rgba(121, 247, 255, 0.08);
+    }
+
+    [data-testid="stSidebar"] {
+        background:
+            radial-gradient(circle at top left, rgba(76, 201, 255, 0.14), transparent 30%),
+            linear-gradient(180deg, rgba(8, 12, 28, 0.96), rgba(6, 10, 22, 0.98)) !important;
+        border-right: 1px solid rgba(121, 247, 255, 0.12);
+    }
+
+    .main-header, h1, h2, h3, .section-title, .section-header {
+        font-family: 'Space Grotesk', 'Poppins', sans-serif !important;
+        color: var(--ai-text) !important;
+    }
+
+    .section-card,
+    .ai-insights-card,
+    .ai-recommendation-card,
+    .chart-container,
+    .chat-container,
+    .stDataFrame {
+        background: linear-gradient(150deg, rgba(14, 20, 40, 0.84), rgba(8, 12, 28, 0.78)) !important;
+        backdrop-filter: blur(18px);
+        border: 1px solid rgba(122, 136, 255, 0.14) !important;
+        border-radius: 20px !important;
+        box-shadow: 0 16px 40px rgba(2, 5, 18, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .section-header {
+        border-bottom: 1px solid rgba(121, 247, 255, 0.18) !important;
+        position: relative;
+    }
+
+    .section-header::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: -1px;
+        width: 180px;
+        height: 2px;
+        background: linear-gradient(90deg, var(--ai-cyan), var(--ai-violet), transparent);
+        box-shadow: 0 0 18px rgba(76, 201, 255, 0.24);
+    }
+
+    .section-subtitle,
+    .metric-subtitle,
+    .upload-subtitle,
+    .step-meta,
+    .item-label,
+    .stat-label {
+        color: var(--ai-muted) !important;
+    }
+
+    .metric-card {
+        background: linear-gradient(160deg, rgba(14, 22, 44, 0.88), rgba(9, 14, 32, 0.8)) !important;
+        border-radius: 20px !important;
+        overflow: hidden;
+        border: 1px solid transparent !important;
+        animation: aiPulse 3.6s ease-in-out infinite;
+        box-shadow: 0 18px 42px rgba(3, 5, 18, 0.52) !important;
+    }
+
+    .metric-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        padding: 1.5px;
+        border-radius: inherit;
+        background: linear-gradient(120deg, rgba(76, 201, 255, 0.96), rgba(139, 92, 246, 0.92), rgba(255, 79, 216, 0.96), rgba(76, 201, 255, 0.96));
+        background-size: 200% 200%;
+        animation: aiAurora 7s linear infinite;
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+    }
+
+    .metric-card:hover {
+        transform: translateY(-8px) scale(1.03) !important;
+        box-shadow: 0 24px 52px rgba(5, 9, 28, 0.72), 0 0 30px rgba(76, 201, 255, 0.28), 0 0 54px rgba(255, 79, 216, 0.22) !important;
+    }
+
+    .metric-icon {
+        border-radius: 18px !important;
+        background: linear-gradient(145deg, rgba(76, 201, 255, 0.24), rgba(139, 92, 246, 0.22), rgba(255, 79, 216, 0.18)) !important;
+        border: 1px solid rgba(121, 247, 255, 0.28) !important;
+        box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.04), 0 0 20px rgba(76, 201, 255, 0.18) !important;
+    }
+
+    .metric-value {
+        background: linear-gradient(90deg, #ffffff 0%, #a8f5ff 45%, #ff9df0 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .metric-label,
+    .kpi-list-title {
+        color: #dce7ff !important;
+        letter-spacing: 0.12em;
+    }
+
+    .stSidebar .stButton button {
+        background: rgba(14, 20, 40, 0.72) !important;
+        border: 1px solid rgba(122, 136, 255, 0.14) !important;
+        border-radius: 16px !important;
+        color: #dce7ff !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    }
+
+    .stSidebar .stButton button:hover {
+        background: linear-gradient(135deg, rgba(18, 28, 52, 0.92), rgba(20, 18, 48, 0.92)) !important;
+        border-color: rgba(121, 247, 255, 0.34) !important;
+        box-shadow: 0 0 20px rgba(76, 201, 255, 0.16), 0 0 32px rgba(139, 92, 246, 0.12) !important;
+    }
+
+    .stSidebar .stButton button[kind="primary"] {
+        background: linear-gradient(90deg, rgba(76, 201, 255, 0.92), rgba(139, 92, 246, 0.92), rgba(255, 79, 216, 0.88)) !important;
+        color: #04111f !important;
+        border: none !important;
+        font-weight: 700 !important;
+    }
+
+    .stButton button,
+    .stDownloadButton button {
+        border-radius: 14px !important;
+        border: 1px solid rgba(122, 136, 255, 0.16) !important;
+        background: linear-gradient(135deg, rgba(15, 22, 42, 0.92), rgba(19, 20, 46, 0.9)) !important;
+        color: var(--ai-text) !important;
+        box-shadow: 0 10px 24px rgba(3, 6, 20, 0.35) !important;
+    }
+
+    .stButton button:hover,
+    .stDownloadButton button:hover {
+        border-color: rgba(121, 247, 255, 0.3) !important;
+        box-shadow: 0 0 22px rgba(76, 201, 255, 0.14), 0 12px 28px rgba(3, 6, 20, 0.42) !important;
+    }
+
+    .stFileUploader,
+    [data-baseweb="select"] > div,
+    .stTextInput > div > div,
+    .stNumberInput > div > div {
+        background: rgba(10, 15, 30, 0.68) !important;
+        border: 1px solid rgba(122, 136, 255, 0.15) !important;
+        border-radius: 16px !important;
+        backdrop-filter: blur(14px);
+    }
+
+    .stTextInput input,
+    .stNumberInput input,
+    textarea {
+        color: var(--ai-text) !important;
+    }
+
+    .chat-message.user {
+        background: linear-gradient(135deg, rgba(76, 201, 255, 0.14), rgba(139, 92, 246, 0.1)) !important;
+        border: 1px solid rgba(76, 201, 255, 0.18) !important;
+    }
+
+    .chat-message.assistant {
+        background: rgba(13, 19, 36, 0.78) !important;
+        border: 1px solid rgba(122, 136, 255, 0.12) !important;
+    }
+
+    .ai-insights-header,
+    .ai-recommendation-header {
+        background: linear-gradient(90deg, rgba(76, 201, 255, 0.14), rgba(139, 92, 246, 0.12), rgba(255, 79, 216, 0.08)) !important;
+        border-bottom: 1px solid rgba(121, 247, 255, 0.14) !important;
+    }
+
+    .service-list-item {
+        background: linear-gradient(135deg, rgba(76, 201, 255, 0.1), rgba(139, 92, 246, 0.08)) !important;
+        border-left: 3px solid rgba(121, 247, 255, 0.45) !important;
+        border-radius: 14px !important;
+    }
+
+    .service-list-item:hover {
+        box-shadow: 0 0 18px rgba(76, 201, 255, 0.14) !important;
+    }
+
+    .service-idx {
+        background: linear-gradient(135deg, rgba(76, 201, 255, 0.35), rgba(139, 92, 246, 0.28)) !important;
+        border: 1px solid rgba(121, 247, 255, 0.4) !important;
+        color: #c6f7ff !important;
+        border-radius: 10px !important;
+    }
+
+    .step-card:hover,
+    .upload-card:hover {
+        box-shadow: 0 0 24px rgba(76, 201, 255, 0.18), 0 18px 32px rgba(2, 5, 18, 0.42) !important;
+    }
+
+    .stSuccess { background: rgba(86, 245, 176, 0.08) !important; border-color: rgba(86, 245, 176, 0.18) !important; color: var(--ai-success) !important; }
+    .stWarning { background: rgba(255, 179, 71, 0.08) !important; border-color: rgba(255, 179, 71, 0.18) !important; color: var(--ai-warning) !important; }
+    .stError { background: rgba(255, 122, 162, 0.08) !important; border-color: rgba(255, 122, 162, 0.18) !important; color: var(--ai-danger) !important; }
+
+    ::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, rgba(76, 201, 255, 0.6), rgba(139, 92, 246, 0.55)) !important;
+        border-radius: 999px;
+    }
 </style>
     """,
     unsafe_allow_html=True,
@@ -791,6 +1062,44 @@ def generate_migration_batches(services, dependencies):
         batches.append(zero_indegree)
         working.remove_nodes_from(zero_indegree)
     return batches
+
+
+def apply_futuristic_chart_theme(fig, title=None):
+    """Apply a consistent futuristic glass/neon theme to Plotly figures."""
+    fig.update_layout(
+        title=title if title is not None else fig.layout.title.text,
+        paper_bgcolor='rgba(0,0,0,0)',
+        plot_bgcolor='rgba(0,0,0,0)',
+        font=dict(color='#eaf2ff', family='Poppins, Segoe UI, sans-serif'),
+        legend=dict(
+            bgcolor='rgba(12,18,36,0.58)',
+            bordercolor='rgba(121,247,255,0.12)',
+            borderwidth=1,
+            font=dict(color='#dce7ff'),
+        ),
+        hoverlabel=dict(
+            bgcolor='rgba(11,18,35,0.95)',
+            bordercolor='rgba(121,247,255,0.3)',
+            font=dict(color='#f4f8ff'),
+        ),
+    )
+    fig.update_xaxes(
+        showgrid=True,
+        gridcolor='rgba(121,247,255,0.08)',
+        zeroline=False,
+        linecolor='rgba(121,247,255,0.16)',
+        tickfont=dict(color='#aab9dd'),
+        title_font=dict(color='#dce7ff'),
+    )
+    fig.update_yaxes(
+        showgrid=True,
+        gridcolor='rgba(139,92,246,0.08)',
+        zeroline=False,
+        linecolor='rgba(139,92,246,0.16)',
+        tickfont=dict(color='#aab9dd'),
+        title_font=dict(color='#dce7ff'),
+    )
+    return fig
 
 
 def create_filtered_dependency_graph(df, search_service=None):
@@ -847,7 +1156,7 @@ def create_dependency_graph(df, search_service=None):
 
     fig.add_trace(go.Scatter(
         x=edge_x, y=edge_y,
-        line=dict(width=2, color='#388bfd'),
+        line=dict(width=2.4, color='rgba(76, 201, 255, 0.6)'),
         hoverinfo='none',
         mode='lines',
         showlegend=False
@@ -880,11 +1189,11 @@ def create_dependency_graph(df, search_service=None):
 
         # Set color based on risk level
         if risk_level == "High":
-            color = "#f85149"
+            color = "#ff7aa2"
         elif risk_level == "Medium":
-            color = "#d29922"
+            color = "#ffb347"
         else:
-            color = "#3fb950"
+            color = "#56f5b0"
 
         node_colors.append(color)
         node_sizes.append(20 + (risk_score / 100) * 30)
@@ -905,33 +1214,30 @@ def create_dependency_graph(df, search_service=None):
         marker=dict(
             size=node_sizes,
             color=node_colors,
-            line=dict(width=2, color='rgba(255,255,255,0.3)'),
+            line=dict(width=2.2, color='rgba(236,243,255,0.42)'),
             sizemode='diameter'
         ),
         text=node_names,
         textposition="top center",
-        textfont=dict(size=10, color="#e6edf3"),
+        textfont=dict(size=10, color="#eef4ff"),
         hovertemplate=node_texts,
         hoverlabel=dict(
-            bgcolor="rgba(13, 17, 23, 0.95)",
-            bordercolor="rgba(240, 246, 252, 0.1)",
-            font=dict(size=12, color="#e6edf3")
+            bgcolor="rgba(11, 18, 35, 0.95)",
+            bordercolor="rgba(121, 247, 255, 0.22)",
+            font=dict(size=12, color="#eef4ff")
         ),
         showlegend=False
     ))
 
     # Update layout
     fig.update_layout(
-        plot_bgcolor='rgba(13, 17, 23, 0.95)',
-        paper_bgcolor='rgba(13, 17, 23, 0.95)',
-        font_color="#e6edf3",
         margin=dict(l=20, r=20, t=20, b=20),
         xaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
         yaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
         hovermode='closest'
     )
 
-    return fig
+    return apply_futuristic_chart_theme(fig)
 
 
 def render_kpi_metrics(total_services, total_dependencies, high_risk_services, avg_latency, risk_df=None, dependencies_list=None):
@@ -1656,7 +1962,7 @@ def main():
                     color="risk_level",
                     hover_name="service",
                     template="plotly_dark",
-                    color_discrete_map={"Low": "#3fb950", "Medium": "#d29922", "High": "#f85149"},
+                    color_discrete_map={"Low": "#56f5b0", "Medium": "#ffb347", "High": "#ff7aa2"},
                     size_max=60,
                 )
                 fig_heat.update_traces(
@@ -1675,7 +1981,7 @@ def main():
                     paper_bgcolor='rgba(0,0,0,0)',
                     plot_bgcolor='rgba(0,0,0,0)',
                 )
-                st.plotly_chart(fig_heat, use_container_width=True)
+                st.plotly_chart(apply_futuristic_chart_theme(fig_heat), use_container_width=True)
 
         with row2_col2:
             st.markdown('<div class="section-title">🎯 Migration Strategy Summary</div>', unsafe_allow_html=True)
@@ -1728,7 +2034,7 @@ def main():
                     y="cpu_usage_pct",
                     template="plotly_dark",
                     color="cpu_usage_pct",
-                    color_continuous_scale=px.colors.sequential.Blues,
+                    color_continuous_scale=["#4cc9ff", "#79f7ff", "#8b5cf6"],
                 )
                 fig_cpu.update_traces(
                     hovertemplate="<b>%{x}</b><br>" +
@@ -1745,7 +2051,7 @@ def main():
                     paper_bgcolor='rgba(0,0,0,0)',
                     plot_bgcolor='rgba(0,0,0,0)',
                 )
-                st.plotly_chart(fig_cpu, use_container_width=True)
+                st.plotly_chart(apply_futuristic_chart_theme(fig_cpu), use_container_width=True)
 
         with row3_col2:
             st.markdown('<div class="section-title">❌ Error Rate per Service (%)</div>', unsafe_allow_html=True)
@@ -1771,7 +2077,7 @@ def main():
                     y="error_rate",
                     template="plotly_dark",
                     color="error_rate",
-                    color_continuous_scale=px.colors.sequential.Reds,
+                    color_continuous_scale=["#ff9df0", "#ff7aa2", "#ff4fd8"],
                 )
                 fig_err.update_traces(
                     hovertemplate="<b>%{x}</b><br>" +
@@ -1788,7 +2094,7 @@ def main():
                     paper_bgcolor='rgba(0,0,0,0)',
                     plot_bgcolor='rgba(0,0,0,0)',
                 )
-                st.plotly_chart(fig_err, use_container_width=True)
+                st.plotly_chart(apply_futuristic_chart_theme(fig_err), use_container_width=True)
         
         st.markdown('</div>', unsafe_allow_html=True)
 
@@ -2037,7 +2343,7 @@ def main():
                     color="risk_level",
                     hover_name="service",
                     template="plotly_dark",
-                    color_discrete_map={"Low": "#3fb950", "Medium": "#d29922", "High": "#f85149"},
+                    color_discrete_map={"Low": "#56f5b0", "Medium": "#ffb347", "High": "#ff7aa2"},
                     size_max=60,
                 )
                 fig_heat.update_layout(
@@ -2049,7 +2355,7 @@ def main():
                     paper_bgcolor='rgba(0,0,0,0)',
                     plot_bgcolor='rgba(0,0,0,0)',
                 )
-                st.plotly_chart(fig_heat, use_container_width=True)
+                st.plotly_chart(apply_futuristic_chart_theme(fig_heat), use_container_width=True)
 
             cpu_col, err_col = st.columns(2)
             with cpu_col:
@@ -2059,7 +2365,7 @@ def main():
                     x="service",
                     y="cpu_usage_pct",
                     color="risk_level",
-                    color_discrete_map={"Low": "#3fb950", "Medium": "#d29922", "High": "#f85149"},
+                    color_discrete_map={"Low": "#56f5b0", "Medium": "#ffb347", "High": "#ff7aa2"},
                 )
                 fig_cpu.update_layout(
                     xaxis_title="Service",
@@ -2068,7 +2374,7 @@ def main():
                     paper_bgcolor='rgba(0,0,0,0)',
                     plot_bgcolor='rgba(0,0,0,0)',
                 )
-                st.plotly_chart(fig_cpu, use_container_width=True)
+                st.plotly_chart(apply_futuristic_chart_theme(fig_cpu), use_container_width=True)
             with err_col:
                 st.subheader("Error Rate per Service")
                 fig_err = px.bar(
@@ -2076,7 +2382,7 @@ def main():
                     x="service",
                     y="error_rate",
                     color="risk_level",
-                    color_discrete_map={"Low": "#3fb950", "Medium": "#d29922", "High": "#f85149"},
+                    color_discrete_map={"Low": "#56f5b0", "Medium": "#ffb347", "High": "#ff7aa2"},
                 )
                 fig_err.update_layout(
                     xaxis_title="Service",
@@ -2085,7 +2391,7 @@ def main():
                     paper_bgcolor='rgba(0,0,0,0)',
                     plot_bgcolor='rgba(0,0,0,0)',
                 )
-                st.plotly_chart(fig_err, use_container_width=True)
+                st.plotly_chart(apply_futuristic_chart_theme(fig_err), use_container_width=True)
 
         st.markdown("</div>", unsafe_allow_html=True)
 
@@ -2196,7 +2502,7 @@ def main():
                 x=comp_df["Strategy"],
                 y=comp_df["Downtime %"],
                 name="Downtime %",
-                marker_color="#388bfd",
+                marker_color="#4cc9ff",
             )
         )
         fig_sim.add_trace(
@@ -2206,7 +2512,7 @@ def main():
                 name="Avg Risk Score",
                 mode="lines+markers",
                 yaxis="y2",
-                marker=dict(color="#d29922"),
+                marker=dict(color="#ff4fd8"),
             )
         )
         fig_sim.update_layout(
@@ -2217,7 +2523,7 @@ def main():
             paper_bgcolor='rgba(0,0,0,0)',
             plot_bgcolor='rgba(0,0,0,0)',
         )
-        st.plotly_chart(fig_sim, use_container_width=True)
+        st.plotly_chart(apply_futuristic_chart_theme(fig_sim), use_container_width=True)
 
         st.subheader("Simulation Table")
         st.dataframe(comp_df, use_container_width=True, height=320)
