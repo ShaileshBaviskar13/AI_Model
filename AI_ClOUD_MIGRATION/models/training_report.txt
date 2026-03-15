@@ -1,0 +1,20 @@
+Migration Model Training Report
+===============================
+
+Target column: synthetic from migration_complexity
+
+CV Accuracy: mean=1.0000, std=0.0000
+CV ROC-AUC:  mean=1.0000, std=0.0000
+
+Test Accuracy: 1.0000
+Test ROC-AUC:  1.0000
+
+Feature importances (approx):
+  request_rate: 0.0028
+  latency: 0.0027
+  error_rate: 0.0026
+  cpu_usage: 0.0024
+  memory_usage: 0.0010
+  migration_complexity: 0.0001
+  criticality: 0.0001
+  depends_on: 0.0000

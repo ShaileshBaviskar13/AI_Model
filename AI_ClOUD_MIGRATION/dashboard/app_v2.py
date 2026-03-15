@@ -8,7 +8,6 @@ Version 2 - Enhanced with:
 - Section headers for better layout
 - AI Insights summary box
 """
-
 import sys
 import os
 
@@ -16,6 +15,10 @@ import os
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, PROJECT_ROOT)
 os.chdir(PROJECT_ROOT)
+
+from splash_screen import show_splash_screen
+
+show_splash_screen()  # call this before any other st.* calls
 
 import streamlit as st
 import pandas as pd
@@ -36,6 +39,7 @@ from cost.cost_estimator import estimate_cloud_cost, get_total_estimated_cost
 from utils.failure_predictor import get_failure_predictions
 from utils.ai_assistant import answer_question, get_context_data
 from utils.data_loader import normalize_external_csv, validate_uploaded_data
+from theme_manager import apply_theme, plotly_template
 
 # Add PyVis and streamlit components imports
 from pyvis.network import Network
@@ -43,11 +47,14 @@ import streamlit.components.v1 as components
 
 # Page config
 st.set_page_config(
-    page_title="AI Cloud Migration Copilot",
+    page_title="AI Cloud Migration Planner",
     page_icon="☁️",
     layout="wide",
     initial_sidebar_state="expanded",
 )
+
+# Apply theme (dark/light) and render top-right toggle button
+apply_theme()
 
 # Custom CSS for Professional Theme - Datadog/Dynatrace Inspired
 st.markdown(
@@ -1034,7 +1041,13 @@ def ensure_data():
         os.makedirs(os.path.dirname(data_path), exist_ok=True)
         df.to_csv(data_path, index=False)
         return df
-    return pd.read_csv(data_path)
+    # If the existing CSV is corrupted or has bad rows, regenerate it so the app still runs.
+    try:
+        return pd.read_csv(data_path)
+    except Exception:
+        df = generate_telemetry_data(num_days=14, records_per_edge=80)
+        df.to_csv(data_path, index=False)
+        return df
 
 
 def get_telemetry_data():
@@ -1797,7 +1810,7 @@ def main():
         # Hero Section
         st.markdown('''
         <div style="text-align: center; padding: 0.75rem 1rem 1rem;">
-            <h1 style="font-size: 3rem; font-weight: 700; color: #e6edf3; margin-bottom: 0.5rem; letter-spacing: -0.02em; line-height: 1.2;">🚀 AI Cloud Migration Copilot</h1>
+            <h1 style="font-size: 3rem; font-weight: 700; color: #e6edf3; margin-bottom: 0.5rem; letter-spacing: -0.02em; line-height: 1.2;">🚀 AI Cloud Migration Planner</h1>
             <p style="font-size: 1.35rem; color: #8b949e; max-width: 900px; margin: 0 auto; line-height: 1.6; white-space: nowrap;">AI-Based Intelligent System for Automated Microservice Dependency Analysis and Cloud Migration Planning</p>
         </div>
         ''', unsafe_allow_html=True)
